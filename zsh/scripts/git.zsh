@@ -85,3 +85,26 @@ git_page_maybe() {
 		less --quit-if-one-screen --no-init --RAW-CONTROL-CHARS --chop-long-lines
 	fi
 }
+
+# fzf のデフォルトのオプション。お好みで。ここでは peco っぽくなるよう調整してる。
+export FZF_DEFAULT_OPTS="--reverse --no-sort --no-hscroll --preview-window=down"
+
+user_name=$(git config user.name)
+fmt="\
+%(if:equals=$user_name)%(authorname)%(then)%(color:default)%(else)%(color:brightred)%(end)%(refname:short)|\
+%(committerdate:relative)|\
+%(subject)"
+
+function select-git-branch-friendly() {
+	selected_branch=$(
+		git branch --sort=-committerdate --format=$fmt --color=always |
+			column -ts'|' |
+			fzf --ansi --exact --preview='git log --oneline --graph --decorate --color=always -50 {+1}' |
+			awk '{print $1}'
+	)
+	BUFFER="${LBUFFER}${selected_branch}${RBUFFER}"
+	CURSOR=$#LBUFFER+$#selected_branch
+	zle redisplay
+}
+zle -N select-git-branch-friendly
+bindkey '^b' select-git-branch-friendly
