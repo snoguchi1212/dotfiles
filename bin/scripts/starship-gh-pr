@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Emit a clickable PR link (OSC 8) for the current branch, or nothing.
+# Uses stale-while-revalidate cache so the prompt never blocks on `gh`.
+set -eu
+
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/starship-gh-pr"
+
+# `--clear` wipes the cache so a newly-created PR shows up immediately on the
+# next prompt. Runs before any git/gh checks so it works from anywhere.
+if [ "${1:-}" = "--clear" ]; then
+    rm -rf "$cache_dir"
+    exit 0
+fi
+
+command -v gh >/dev/null 2>&1 || exit 0
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null) || exit 0
+[ -n "$branch" ] || exit 0
+remote_url=$(git config --get remote.origin.url 2>/dev/null) || exit 0
+
+mkdir -p "$cache_dir"
+key=$(printf '%s\n%s' "$remote_url" "$branch" | shasum | awk '{print $1}')
+cache_file="$cache_dir/$key"
+# Short TTL for the "no PR" state so a freshly-created PR is picked up quickly.
+# Longer TTL once we've found a PR, since its URL rarely changes.
+ttl_pr=300
+ttl_none=30
+
+fetch_and_write() {
+    local pr_info number url
+    # `gh pr list` distinguishes "no PR" (exit 0, empty result) from gh/network/auth
+    # failure (non-zero exit). The jq expression safely returns "" when the array is empty.
+    if ! pr_info=$(gh pr list --head "$branch" --state all --limit 1 \
+            --json number,url \
+            -q 'if length > 0 then "\(.[0].number) \(.[0].url)" else "" end' 2>/dev/null); then
+        # gh failed — leave existing cache intact so we keep serving the old value
+        # instead of flashing empty. mtime is unchanged, so we'll retry next prompt.
+        return
+    fi
+    if [ -z "$pr_info" ]; then
+        : > "$cache_file"
+        return
+    fi
+    number="${pr_info%% *}"
+    url="${pr_info##* }"
+    printf '\033]8;;%s\a#%s\033]8;;\a' "$url" "$number" > "$cache_file"
+}
+
+if [ -f "$cache_file" ]; then
+    # GNU stat first (`-c %Y`). BSD stat rejects `-c` as illegal option so we fall
+    # through to its `-f %m`. The reverse order is unsafe because GNU stat's `-f` is
+    # `--file-system` and happily prints FS info that poisons the variable.
+    mtime=$(stat -c %Y "$cache_file" 2>/dev/null || stat -f %m "$cache_file" 2>/dev/null || echo 0)
+    case "$mtime" in ''|*[!0-9]*) mtime=0 ;; esac
+    now=$(date +%s)
+    age=$((now - mtime))
+
+    cat "$cache_file"
+
+    # Empty cache file means "no PR found" — refresh more aggressively so a
+    # newly-created PR appears without waiting for the long TTL.
+    if [ -s "$cache_file" ]; then
+        ttl=$ttl_pr
+    else
+        ttl=$ttl_none
+    fi
+
+    if [ "$age" -ge "$ttl" ]; then
+        (fetch_and_write) >/dev/null 2>&1 &
+    fi
+    exit 0
+fi
+
+fetch_and_write
+[ -f "$cache_file" ] && cat "$cache_file"
