@@ -1,0 +1,3 @@
+#!/bin/bash
+
+zsh "${HOME}/.local/scripts/gh-tools/gh-fetch-review-tasks/fetch-review-tasks.sh"
