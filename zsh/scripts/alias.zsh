@@ -58,6 +58,9 @@ alias ithoughts="open -a iThoughtsX.app"
 alias typora="open -a typora"
 # alias pycharm='open -na "PyCharm.app" --args "$@"'
 
+# Obsidian
+alias obsidian="open -a obsidian"
+
 # ------------------
 # Cloud
 # ------------------
@@ -67,6 +70,9 @@ alias slack="~/.local/slack/slack"
 # ------------------
 # Shortcuts
 # ------------------
+# cmux + claude
+alias cct="cmux claude-teams"
+
 # git
 source_if_exists $DOTFILES/zsh/scripts/git.zsh
 

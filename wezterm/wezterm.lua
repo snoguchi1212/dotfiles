@@ -27,7 +27,7 @@ config.scrollback_lines = 10000
 config.selection_word_boundary = "|:\"' {}()[]<>\t\n"
 
 -- font
-config.font = wezterm.font("Hack Nerd Font")
+config.font = wezterm.font_with_fallback({ "Hack Nerd Font", "Hiragino Sans" })
 config.font_size = 14.5
 config.line_height = 1.15
 

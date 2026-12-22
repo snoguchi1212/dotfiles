@@ -311,6 +311,24 @@
     "key": "shift+alt+l",
     "command": "-bookmarks.expandSelectionToNext",
     "when": "editorTextFocus"
+  },
+  {
+    "key": "cmd+shift+\\",
+    "command": "claude-vscode.editor.open",
+    "when": "!config.claudeCode.useTerminal"
+  },
+  {
+    "key": "shift+cmd+escape",
+    "command": "-claude-vscode.editor.open",
+    "when": "!config.claudeCode.useTerminal"
+  },
+  {
+    "key": "ctrl+b",
+    "command": "workbench.action.toggleSidebarVisibility"
+  },
+  {
+    "key": "cmd+b",
+    "command": "-workbench.action.toggleSidebarVisibility"
   }
   // -------------------------------
   // Status Bar

@@ -8,6 +8,7 @@ $directory\
 $git_branch\
 $git_status\
 $git_metrics\
+${custom.pr}\
 $fill\
 $cmd_duration$jobs\
 [ ](fg:#ffffff)\
@@ -69,6 +70,13 @@ style = "bright-black"
 
 [git_metrics]
 disabled = false
+
+[custom.pr]
+description = "Show PR link (OSC 8) for current branch"
+command = "starship-gh-pr"
+when = "git rev-parse --is-inside-work-tree"
+format = "[$output]($style) "
+style = "fg:bright-magenta"
 
 [cmd_duration]
 format = "[$duration]($style)"

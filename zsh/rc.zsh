@@ -11,7 +11,6 @@ source_if_exists() {
 # -------------
 DOTFILES=${HOME}/dotfiles
 
-source_if_exists $DOTFILES/zsh/scripts/asdf.zsh # path.zsh よりも先に読み込む
 source_if_exists $DOTFILES/zsh/scripts/env.zsh
 source_if_exists $DOTFILES/zsh/scripts/alias.zsh
 source_if_exists $DOTFILES/zsh/scripts/autoload.zsh
@@ -28,6 +27,9 @@ source_if_exists $DOTFILES/zsh/scripts/zim_suffix.zsh
 # -------------
 # homebrew
 eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# mise
+eval "$(mise activate zsh)"
 
 # direnv
 eval "$(direnv hook zsh)"

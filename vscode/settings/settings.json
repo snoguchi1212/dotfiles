@@ -44,8 +44,6 @@
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   // diffEditorの空文字の表示
   "diffEditor.ignoreTrimWhitespace": false,
-  // 常に新しいタブを開く
-  "workbench.editor.enablePreview": false,
   // [Emmet]
   "emmet.triggerExpansionOnTab": true,
   "emmet.variables": {
@@ -69,7 +67,6 @@
   "editor.tabCompletion": "on",
   // 【 Theme 】
   "workbench.colorTheme": "Night Owl",
-  "workbench.preferredDarkColorTheme": "Night Owl",
   // [ editor ]
   "editor.tokenColorCustomizations": {
     "textMateRules": [
@@ -459,6 +456,7 @@
     "FIXME",
     "TODO",
     "XXX",
+    "NextA Move:",
     "[ ]",
     "[x]",
     "NOTE",
@@ -505,13 +503,7 @@
   "[dockerfile]": {
     "editor.defaultFormatter": "ms-azuretools.vscode-docker"
   },
-  "github.copilot.enable": {
-    "*": true,
-    "plaintext": false,
-    "markdown": false,
-    "scminput": false
-  },
-  "github.copilot.nextEditSuggestions.enabled": true,
+  "github.copilot.nextEditSuggestions.enabled": false,
   "peacock.favoriteColors": [
     {
       "name": "Coral Blush",
@@ -562,6 +554,27 @@
   "peacock.affectSashHover": false,
   "peacock.affectTabActiveBorder": true,
   "peacock.affectActivityBar": false,
-  "peacock.affectDebuggingStatusBar": true
+  "peacock.affectDebuggingStatusBar": true,
   // [inbox]
+  "editor.rulers": [
+    120,
+    140
+  ],
+  "docker.extension.enableComposeLanguageServer": false,
+  "claudeCode.preferredLocation": "panel",
+  "git.suggestSmartCommit": false,
+  "remote.autoForwardPortsSource": "hybrid",
+  "claudeCode.selectedModel": "default",
+  "git.blame.ignoreWhitespace": true,
+  "markdown.preview.fontSize": 12,
+  "git.confirmSync": false,
+  "markdown-preview-github-styles.darkTheme": "dark_dimmed",
+  "workbench.editor.enablePreview": false,
+  "workbench.preferredDarkColorTheme": "Night Owl",
+  "makefile.configureOnOpen": true,
+  "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg",
+  "claudeCode.respectGitIgnore": false,
+  "git.blame.editorDecoration.enabled": true,
+  "workbench.experimental.modernUI": false,
+  "security.promptForLocalFileProtocolHandling": false
 }
