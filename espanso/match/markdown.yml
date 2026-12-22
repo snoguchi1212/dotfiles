@@ -6,3 +6,5 @@ matches:
     vars:
       - name: 'clipboard'
         type: 'clipboard'
+  - trigger: ':mddetails:'
+    replace: "<details>\n<summary>$|$</summary>\n\n\n</details>"
